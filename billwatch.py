@@ -703,16 +703,24 @@ CONSULT_TEXT = {"present": "Consultation provision found", "notice only": "Notic
                 "absent": "No consultation provision found", "unknown": "No text yet"}
 
 
+CFG_APP_URL = None
+
+
 def render(items):
     today = dt.date.today().isoformat()
-    h = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Bill Watch {today}</title>",
-         "<style>body{font-family:Arial,sans-serif;color:#1a1a1a;background:#fff;max-width:760px;margin:auto;"
-         "line-height:1.5;padding:1rem}a{color:#0645ad}h3{margin-bottom:.2rem}"
-         "blockquote{border-left:4px solid #555;margin:.5rem 0;padding-left:.75rem}</style></head><body>",
-         f"<h1>Montana Bill Watch: {today}</h1>",
+    h = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>AIGPI Bill Watch {today}</title>",
+         "<style>body{font-family:'Jost','Century Gothic',Arial,sans-serif;color:#2a1a20;background:#fff;max-width:760px;"
+         "margin:auto;line-height:1.5;padding:1rem}a{color:#663040}h1,h2,h3{color:#663040}"
+         "h1{text-transform:uppercase;letter-spacing:.1em;font-size:1.4rem;border-bottom:5px solid #c08040;padding-bottom:.4rem}"
+         "h2{border-bottom:1px solid #d3ccc4;padding-bottom:.2rem}h3{margin-bottom:.2rem}"
+         "blockquote{border-left:4px solid #c08040;margin:.5rem 0;padding-left:.75rem}"
+         ".foot{color:#5b4b50;font-size:.85rem;border-top:1px solid #d3ccc4;margin-top:2rem;padding-top:.6rem}</style></head><body>",
+         "<p style='margin:0;color:#5b4b50;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase'>"
+         "American Indian Governance and Policy Institute &middot; University of Montana</p>",
+         f"<h1>Bill Watch: {today}</h1>",
          f"<p>{len(items)} item(s) with new activity. Screening flags are leads for AIGPI review, "
          "not conclusions.</p>"]
-    t = [f"MONTANA BILL WATCH: {today}", f"{len(items)} item(s). Screening flags need AIGPI review.", ""]
+    t = [f"AIGPI BILL WATCH: {today}", f"{len(items)} item(s). Screening flags need AIGPI review.", ""]
     for g, head in GROUPS:
         group = [i for i in items if i["group"] == g]
         if not group:
@@ -741,6 +749,9 @@ def render(items):
                   f"  New: {'; '.join(it['events'])}",
                   f"  Consultation: {CONSULT_TEXT.get(d['consultation'], d['consultation'])}",
                   f"  Pathways: {', '.join(d['tags']) or '—'}", f"  Why: {sig}", f"  Link: {d['link']}"]
+    app = (CFG_APP_URL or "")
+    h.append("<p class='foot'>AIGPI Bill Watch, a project of the American Indian Governance and Policy Institute, "
+             "University of Montana." + (f" <a href='{html.escape(app)}'>Open the tracker</a>." if app else "") + "</p>")
     h.append("</body></html>")
     return "\n".join(h), "\n".join(t)
 
@@ -773,7 +784,7 @@ def send_push(cfg, items):
     lines = [f"{i['rec']['id']}: {i['rec']['title']}" for i in (urgent + [i for i in items if i not in urgent])[:6]]
     if len(items) > 6:
         lines.append(f"…and {len(items) - 6} more")
-    title = f"{len(items)} bill update(s)" + (f", {len(urgent)} need attention" if urgent else "")
+    title = f"AIGPI Bill Watch: {len(items)} update(s)" + (f", {len(urgent)} need attention" if urgent else "")
     headers = {"Title": title, "Priority": "high" if urgent else "default", "Tags": "scroll"}
     if pc.get("app_url"):
         headers["Click"] = pc["app_url"]
@@ -791,6 +802,8 @@ def send_push(cfg, items):
 
 
 def digest(cfg, send=False):
+    global CFG_APP_URL
+    CFG_APP_URL = (cfg.get("push") or {}).get("app_url")
     db = connect(cfg)
     items = collect_digest(db)
     if not items:

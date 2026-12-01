@@ -1,4 +1,6 @@
-# Montana Bill Watch
+# AIGPI Bill Watch
+
+A project of the American Indian Governance and Policy Institute (AIGPI), University of Montana.
 
 Screens every Montana LC draft and bill for **tribal interests** and **tribal consultation**, tags each with **AIGPI Pathways** areas, tracks what amendments change, and gives AIGPI reviewers a place to confirm what goes on the public tracker for the Montana American Indian Caucus.
 
@@ -40,7 +42,7 @@ A year can take an hour or two. Each run handles up to 1,500 bills; if the log e
 1. Create a project at supabase.com.
 2. **SQL Editor → New query:** paste `supabase/schema.sql`, add your reviewers' emails on the last lines, and run it.
 3. **Authentication → URL Configuration:** set Site URL to your app URL.
-4. **Project Settings → API:** copy the Project URL and the `anon` public key into `config.yaml` under `review:`. Both are safe to publish; the database rules only let listed reviewers write.
+4. Click **Connect** at the top of the project (or **Settings → API Keys**) and copy the **Project URL** and the **publishable key** (starts with `sb_publishable_`) into `config.yaml` under `review:`. Both are safe to publish; the database rules only let listed reviewers write. Never use the secret key here.
 5. Commit. Reviewers open the app, choose **Reviewer sign in**, and click the emailed link.
 
 To add a reviewer later: Supabase **Table Editor → reviewers → Insert row**.
@@ -65,6 +67,9 @@ Edit term lists in `config.yaml` and commit; the workflow re-scores everything. 
 - Screening reads words, not intent. It nominates; AIGPI decides.
 - Scanned PDFs without a text layer can't be read and will screen on title only.
 - When you edit `docs/index.html`, change the `CACHE` name in `docs/sw.js` so phones load the new version.
+
+## Branding
+The app uses the AIGPI logo (`docs/brand/`) and palette: maroon `#663040`, copper `#c08040`, stone `#d3ccc4`. Colors are set as variables at the top of `docs/index.html`. Home-screen icons in `docs/icons/` use the logo's beadwork emblem. To swap in a new logo, replace `docs/brand/aigpi-logo.png` (1200 px wide) and `aigpi-logo-600.png`, then change `CACHE` in `docs/sw.js`.
 
 ## Tests
 `python tests/test_offline.py` runs the whole pipeline against a stand-in Bill Explorer (needs `reportlab`).

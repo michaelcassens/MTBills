@@ -3,25 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bill Watch</title>
+<title>AIGPI Bill Watch</title>
 <meta name="description" content="Montana drafts and bills screened for tribal interests and tribal consultation, with AIGPI review.">
-<meta name="theme-color" content="#1e5a7a">
+<meta name="theme-color" content="#663040">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="brand/emblem-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bill Watch">
+<meta name="apple-mobile-web-app-title" content="AIGPI Bill Watch">
 <style>
 :root{
-  --paper:#f3f6f7; --surface:#ffffff; --ink:#18232c; --muted:#4a5864; --rule:#cfd8dd;
-  --river:#1e5a7a; --alert:#8a2b1f; --caution:#7a5200; --ok:#2d6a3e; --watch:#4b5d6b;
-  --ins:#e3f1e6; --del:#f8e4e1; --focus:#c27c00; color-scheme:light;
+  /* AIGPI palette, from the institute's logo: maroon, copper, stone, beadwork green */
+  --paper:#f6f2ee; --surface:#ffffff; --ink:#2a1a20; --muted:#5b4b50; --rule:#ddd3cc;
+  --river:#663040; --copper:#c08040; --copper-text:#875520; --stone:#d3ccc4;
+  --alert:#a12a1a; --caution:#7a5200; --ok:#2d6a3e; --watch:#5b4b50;
+  --ins:#e4f0e2; --del:#f7e2dd; --focus:#c08040; --plaque:transparent; color-scheme:light;
+  --display:"Jost","Futura","Century Gothic","Avenir Next",system-ui,sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#121a20; --surface:#19232b; --ink:#e6edf1; --muted:#a8b6c0; --rule:#2c3a44;
-  --river:#7fbde0; --alert:#f09a8c; --caution:#e6b85c; --ok:#8fd19e; --watch:#a9bccb;
-  --ins:#1d3324; --del:#3a2220; --focus:#f0b44c; color-scheme:dark;}}
+  --paper:#1b1316; --surface:#261b20; --ink:#f3ebe6; --muted:#c7b8b2; --rule:#3d2c33;
+  --river:#e8aab9; --copper:#d9a066; --copper-text:#e3b07a; --stone:#4a3a3f;
+  --alert:#f3a08f; --caution:#e6b85c; --ok:#93d3a0; --watch:#c7b8b2;
+  --ins:#1f3322; --del:#40221f; --focus:#e3b07a; --plaque:#fbf8f5; color-scheme:dark;}}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -31,9 +39,16 @@ a{color:var(--river)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem;z-index:20}
 .wrap{max-width:48rem;margin:0 auto;padding:0 1rem 3rem}
-header{padding:1.25rem 0 .75rem;border-bottom:2px solid var(--ink);display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;
-  font-size:2rem;line-height:1.1;margin:0;letter-spacing:-.01em}
+header{padding:1.25rem 0 1rem;display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.brand{display:block;max-width:24rem;width:100%}
+.brand a{display:block;background:var(--plaque);border-radius:6px;padding:0}
+@media (prefers-color-scheme:dark){.brand a{padding:.5rem .7rem}}
+.brand img{display:block;width:100%;height:auto}
+h1{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.12em;
+  font-size:1.5rem;line-height:1.1;margin:.9rem 0 0;color:var(--river);display:flex;align-items:center;gap:.75rem}
+h1::after{content:"";flex:1;height:5px;background:var(--copper);border-radius:1px;min-width:2rem}
+.band{height:6px;border:0;margin:0;background:
+  linear-gradient(90deg,var(--river) 0 18%,var(--copper) 18% 22%,var(--stone) 22% 78%,var(--copper) 78% 82%,var(--river) 82%)}
 .sub{margin:.35rem 0 0;color:var(--muted);font-size:.9rem;max-width:34rem}
 .account{font-size:.88rem;color:var(--muted);text-align:right}
 .account form{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;margin-top:.3rem}
@@ -47,13 +62,13 @@ button.link{font:inherit;background:none;border:0;color:var(--river);text-decora
 .seg{display:flex;flex-wrap:wrap;gap:.4rem}
 .seg button{font:inherit;font-size:.9rem;background:var(--surface);color:var(--ink);border:1px solid var(--ink);
   border-radius:6px;padding:.45rem .75rem;min-height:44px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:var(--paper)}
 select,.search input{font:inherit;padding:.5rem .6rem;min-height:44px;border:1px solid var(--muted);
   border-radius:6px;background:var(--surface);color:var(--ink)}
 .search{flex:1 1 12rem}.search input{width:100%}
 .view-note{color:var(--muted);font-size:.9rem;margin:.4rem 0 0}
 .status{color:var(--muted);font-size:.9rem;margin:.6rem 0 1rem}
-h2{font-size:1rem;margin:1.25rem 0 .4rem}
+h2{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:1.25rem 0 .4rem}
 .hearings{border:2px solid var(--alert);border-radius:6px;padding:.25rem .9rem .75rem;background:var(--surface)}
 .hearings h2{margin-top:.6rem;color:var(--alert)}
 .hearings ul{margin:0;padding-left:1.1rem}
@@ -75,12 +90,12 @@ ol.items{list-style:none;margin:0;padding:0}
 .rv{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 .35rem;font-weight:600}
 .rv-confirmed{color:var(--river)}.rv-not{color:var(--muted)}.rv-un{color:var(--muted);border-style:dashed}.rv-stale{color:var(--caution)}
 .new{font-weight:700;color:var(--river)}
-.title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.12rem;
+.title{font-family:var(--display);font-weight:500;font-size:1.12rem;
   line-height:1.35;margin:.15rem 0 .2rem;color:var(--ink)}
 .latest{font-size:.88rem;color:var(--muted)}
 .tags{font-size:.82rem;color:var(--muted);margin-top:.15rem}
 .body{padding:0 0 1.25rem 3rem;font-size:.93rem}
-.body h3{font-size:.95rem;margin:1rem 0 .3rem}
+.body h3{font-family:var(--display);font-weight:600;color:var(--river);font-size:.98rem;margin:1rem 0 .3rem}
 .body dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:0 0 .5rem}
 .body dt{color:var(--muted)}.body dd{margin:0}
 .body ul{margin:.2rem 0;padding-left:1.1rem}
@@ -93,7 +108,7 @@ blockquote .k{display:block;font-size:.8rem;color:var(--muted)}
 .links{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin:.25rem 0}
 .links a{display:inline-block;min-height:44px;line-height:44px}
 .hist{color:var(--muted)}
-.review{border:1px solid var(--river);border-radius:6px;padding:.25rem .9rem .9rem;margin-top:1rem;background:var(--surface)}
+.review{border:1px solid var(--river);border-top:4px solid var(--copper);border-radius:6px;padding:.25rem .9rem .9rem;margin-top:1rem;background:var(--surface)}
 .review fieldset{border:0;padding:0;margin:.6rem 0}
 .review legend{font-weight:600;margin-bottom:.2rem}
 .review label.opt{display:flex;gap:.5rem;align-items:center;min-height:40px}
@@ -103,6 +118,10 @@ blockquote .k{display:block;font-size:.8rem;color:var(--muted)}
 .review .err{color:var(--alert);font-weight:600;margin-left:.6rem}
 .notes li{margin:.3rem 0}
 .empty{padding:2rem 0;color:var(--muted)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.88rem;color:var(--muted);
+  display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+footer img{width:34px;height:auto;flex:none}
+footer p{margin:0;flex:1 1 16rem}
 .more{display:block;margin:1rem auto}
 @media (max-width:540px){.body{padding-left:0}.account{text-align:left}.account form{justify-content:flex-start}}
 @media (prefers-reduced-motion:no-preference){.item details[open] .body{animation:open .18s ease-out}
@@ -113,12 +132,17 @@ blockquote .k{display:block;font-size:.8rem;color:var(--muted)}
 <a class="skip" href="#list">Skip to the list</a>
 <div class="wrap">
   <header>
-    <div>
+    <div class="brand">
+      <a href="https://www.umt.edu/american-indian-governance-policy-institute/" target="_blank" rel="noopener">
+        <img src="brand/aigpi-logo-600.png" srcset="brand/aigpi-logo-600.png 600w, brand/aigpi-logo.png 1200w"
+             sizes="(max-width: 420px) 92vw, 24rem" width="600" height="183"
+             alt="American Indian Governance and Policy Institute, University of Montana"></a>
       <h1>Bill Watch</h1>
       <p class="sub">Montana drafts and bills screened for tribal interests and tribal consultation. Screening flags are leads; AIGPI review confirms them.</p>
     </div>
     <div class="account" id="account"></div>
   </header>
+  <hr class="band" aria-hidden="true">
 
   <div class="controls" role="search" aria-label="Filter the list">
     <div class="row">
@@ -141,6 +165,10 @@ blockquote .k{display:block;font-size:.8rem;color:var(--muted)}
   <h2 id="list-h" class="sr">Bills and drafts</h2>
   <ol class="items" id="list" aria-labelledby="list-h" tabindex="-1"></ol>
   <button type="button" class="btn more" id="more" hidden>Show more</button>
+  <footer>
+    <img src="brand/emblem-64.png" alt="" width="34" height="56">
+    <p>Bill Watch is a project of the <a href="https://www.umt.edu/american-indian-governance-policy-institute/" target="_blank" rel="noopener">American Indian Governance and Policy Institute</a>, University of Montana. Screening results are automated leads; AIGPI-reviewed items are marked.</p>
+  </footer>
 </div>
 
 <script src="config.js"></script>
@@ -373,7 +401,9 @@ function renderAccount(msg){
   const box = document.getElementById("account");
   if (!state.sb) { box.innerHTML = ""; return; }
   if (state.user) {
-    box.innerHTML = `Signed in as ${esc(state.user.email)}${state.reviewer?" (AIGPI reviewer)":". <strong>Not on the reviewer list.</strong>"}
+    box.innerHTML = `Signed in as ${esc(state.user.email)}${state.reviewer?" (AIGPI reviewer)":
+      state.reviewerError ? `. <strong>Couldn't check the reviewer list:</strong> ${esc(state.reviewerError)}` :
+      ". <strong>Not on the reviewer list.</strong>"}
       <button type="button" class="link" id="signout">Sign out</button>`;
   } else {
     box.innerHTML = `<form id="signin"><label><span class="sr">Reviewer email</span>
@@ -385,9 +415,11 @@ async function checkUser(){
   const {data} = await state.sb.auth.getUser();
   state.user = data && data.user;
   state.reviewer = false;
+  state.reviewerError = null;
   if (state.user) {
-    const r = await state.sb.from("reviewers").select("email").limit(1);
-    state.reviewer = !!(r.data && r.data.length);
+    const r = await state.sb.rpc("is_reviewer");
+    if (r.error) state.reviewerError = r.error.message;
+    state.reviewer = r.data === true;
   }
   if (!state.reviewer && state.view==="queue") state.view = "attention";
   renderAccount(); render();

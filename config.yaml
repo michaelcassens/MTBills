@@ -249,7 +249,7 @@ email:
   from_addr: you@example.org
   to_addrs:
     - you@example.org
-  subject_prefix: "[MT Bill Watch]"
+  subject_prefix: "[AIGPI Bill Watch]"
 
 # Push notifications via ntfy (free app for iOS/Android: https://ntfy.sh).
 # Anyone who knows the topic name can subscribe, so make it long and random.
